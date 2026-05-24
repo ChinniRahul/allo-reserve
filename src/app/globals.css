@@ -70,6 +70,139 @@ input:disabled {
   width: min(760px, calc(100% - 32px));
 }
 
+.loginShell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.loginTop {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  width: min(960px, 100%);
+}
+
+.loginPanel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 520px;
+  overflow: hidden;
+  width: min(960px, 100%);
+}
+
+.loginVisual {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--green) 28%, transparent), transparent 44%),
+    linear-gradient(180deg, var(--soft), var(--panel));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px;
+}
+
+.loginVisual h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  margin-bottom: 16px;
+}
+
+.loginVisual p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.loginBadge {
+  align-items: center;
+  background: var(--green);
+  border-radius: 8px;
+  color: white;
+  display: grid;
+  height: 56px;
+  justify-content: center;
+  margin-bottom: 24px;
+  width: 56px;
+}
+
+.credentialHint {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+  margin-top: 26px;
+  padding-top: 18px;
+}
+
+.credentialHint span {
+  color: var(--muted);
+  font-family: Consolas, Monaco, monospace;
+  overflow-wrap: anywhere;
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px;
+}
+
+.loginForm h2 {
+  font-size: 28px;
+  margin-bottom: 22px;
+}
+
+.loginForm label {
+  color: var(--muted);
+  display: grid;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.inputWrap {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+  height: 46px;
+  padding: 0 12px;
+}
+
+.inputWrap input {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  height: 100%;
+  min-width: 0;
+  outline: 0;
+  width: 100%;
+}
+
+.formError {
+  color: var(--red);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.loginButton {
+  height: 44px;
+  margin-top: 4px;
+}
+
+.loginNote {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 16px 0 0;
+}
+
 .topbar {
   align-items: flex-start;
   display: flex;
@@ -128,6 +261,21 @@ h2 {
   align-items: center;
   display: flex;
   gap: 10px;
+}
+
+.userButton {
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  display: inline-flex;
+  font-weight: 700;
+  gap: 8px;
+  height: 42px;
+  justify-content: center;
+  padding: 0 12px;
+  white-space: nowrap;
 }
 
 .checkoutTopbar {
@@ -191,6 +339,10 @@ h2 {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+
+.authLoading {
+  min-height: 100vh;
 }
 
 .productCard {
@@ -432,6 +584,15 @@ h2 {
   .detailsGrid {
     grid-template-columns: 1fr;
   }
+
+  .loginPanel {
+    grid-template-columns: 1fr;
+  }
+
+  .loginVisual,
+  .loginForm {
+    padding: 28px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -442,6 +603,7 @@ h2 {
 
   .topActions {
     align-self: flex-end;
+    flex-wrap: wrap;
   }
 
   .stockRow {

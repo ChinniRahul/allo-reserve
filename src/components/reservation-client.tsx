@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowLeft, CheckCircle2, Loader2, TimerReset, XCircle } from "lucide-react";
 import type { Reservation } from "@/lib/types";
 import { apiFetch } from "./api";
+import LogoutButton from "./logout-button";
 import ThemeToggle from "./theme-toggle";
 
 type ReservationResponse = {
@@ -100,7 +101,10 @@ export default function ReservationClient({ reservationId }: { reservationId: st
           <ArrowLeft size={16} />
           Inventory
         </Link>
-        <ThemeToggle />
+        <div className="topActions">
+          <LogoutButton />
+          <ThemeToggle />
+        </div>
       </div>
 
       {message ? (

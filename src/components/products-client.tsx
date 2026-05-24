@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Loader2, PackageCheck, RefreshCw, ShoppingBag } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { apiFetch, formatCurrency } from "./api";
+import LogoutButton from "./logout-button";
 import ThemeToggle from "./theme-toggle";
 
 type ProductsResponse = {
@@ -104,6 +105,7 @@ export default function ProductsClient() {
           </p>
         </div>
         <div className="topActions">
+          <LogoutButton />
           <ThemeToggle />
           <button className="iconButton" onClick={() => void loadProducts(true)} aria-label="Refresh stock">
             {refreshing ? <Loader2 className="spin" size={18} /> : <RefreshCw size={18} />}
