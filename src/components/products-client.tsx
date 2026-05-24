@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, CheckCircle2, Loader2, PackageCheck, RefreshCw, ShoppingBag } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2, PackageCheck, RefreshCw, ShoppingBag, ShoppingCart } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { apiFetch, formatCurrency } from "./api";
 import CartButton from "./cart-button";
@@ -95,6 +95,23 @@ export default function ProductsClient() {
     } finally {
       setReserving(null);
     }
+  }
+
+  function cartItemFor(
+    product: Product,
+    stock: Product["stock"][number],
+    quantity: number,
+  ) {
+    return {
+      productId: product.id,
+      productName: product.name,
+      productSku: product.sku,
+      warehouseId: stock.id,
+      warehouseCode: stock.code,
+      warehouseName: stock.name,
+      quantity,
+      priceCents: product.priceCents,
+    };
   }
 
   return (
@@ -213,20 +230,22 @@ export default function ProductsClient() {
                         className="secondary addCartButton"
                         disabled={stock.availableUnits <= 0}
                         onClick={() => {
-                          addItem({
-                            productId: product.id,
-                            productName: product.name,
-                            productSku: product.sku,
-                            warehouseId: stock.id,
-                            warehouseCode: stock.code,
-                            warehouseName: stock.name,
-                            quantity,
-                            priceCents: product.priceCents,
-                          });
+                          addItem(cartItemFor(product, stock, quantity));
                           setMessage({ type: "success", text: "Added to cart." });
                         }}
                       >
+                        <ShoppingCart size={16} />
                         Cart
+                      </button>
+                      <button
+                        className="buyNowButton"
+                        disabled={stock.availableUnits <= 0}
+                        onClick={() => {
+                          addItem(cartItemFor(product, stock, quantity));
+                          router.push("/checkout");
+                        }}
+                      >
+                        Pay
                       </button>
                     </div>
                   );
