@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Restful Sleep Mask</title>
+  <desc id="desc">A soft sleep mask product mockup.</desc>
+  <rect width="640" height="420" fill="#f4f0fb"/>
+  <rect x="42" y="38" width="556" height="344" rx="28" fill="#fff"/>
+  <path d="M144 213c50-57 123-82 176-52 53-30 126-5 176 52-38 83-114 107-176 63-62 44-138 20-176-63z" fill="#5c6bc0"/>
+  <path d="M172 210c42-42 91-53 130-27M468 210c-42-42-91-53-130-27" fill="none" stroke="#dfe4ff" stroke-width="16" stroke-linecap="round"/>
+  <path d="M158 214c-46-9-83-4-113 17M482 214c46-9 83-4 113 17" stroke="#17211d" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="251" cy="220" r="22" fill="#ffffff" opacity=".28"/>
+  <circle cx="389" cy="220" r="22" fill="#ffffff" opacity=".28"/>
+  <path d="M292 274c18 13 38 13 56 0" stroke="#2f3b85" stroke-width="12" stroke-linecap="round"/>
+</svg>

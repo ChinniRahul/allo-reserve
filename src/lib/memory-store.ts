@@ -36,6 +36,30 @@ const products: Product[] = [
     priceCents: 249900,
     stock: [],
   },
+  {
+    id: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    sku: "ALLO-JRN-004",
+    name: "Wellness Check-in Journal",
+    description: "Guided daily pages for habits, mood, and recovery notes.",
+    priceCents: 69900,
+    stock: [],
+  },
+  {
+    id: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+    sku: "ALLO-MSK-005",
+    name: "Restful Sleep Mask",
+    description: "Soft blackout mask for travel, rest, and overnight recovery.",
+    priceCents: 54900,
+    stock: [],
+  },
+  {
+    id: "ffffffff-ffff-4fff-8fff-ffffffffffff",
+    sku: "ALLO-ORG-006",
+    name: "Travel Care Organizer",
+    description: "Pocketed organizer for care kits, bottles, and essentials.",
+    priceCents: 159900,
+    stock: [],
+  },
 ];
 
 const totals = new Map<string, { totalUnits: number; reservedUnits: number }>([
@@ -48,6 +72,15 @@ const totals = new Map<string, { totalUnits: number; reservedUnits: number }>([
   ["cccccccc-cccc-4ccc-8ccc-cccccccccccc:11111111-1111-4111-8111-111111111111", { totalUnits: 3, reservedUnits: 0 }],
   ["cccccccc-cccc-4ccc-8ccc-cccccccccccc:22222222-2222-4222-8222-222222222222", { totalUnits: 2, reservedUnits: 0 }],
   ["cccccccc-cccc-4ccc-8ccc-cccccccccccc:33333333-3333-4333-8333-333333333333", { totalUnits: 5, reservedUnits: 0 }],
+  ["dddddddd-dddd-4ddd-8ddd-dddddddddddd:11111111-1111-4111-8111-111111111111", { totalUnits: 6, reservedUnits: 0 }],
+  ["dddddddd-dddd-4ddd-8ddd-dddddddddddd:22222222-2222-4222-8222-222222222222", { totalUnits: 3, reservedUnits: 0 }],
+  ["dddddddd-dddd-4ddd-8ddd-dddddddddddd:33333333-3333-4333-8333-333333333333", { totalUnits: 4, reservedUnits: 0 }],
+  ["eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee:11111111-1111-4111-8111-111111111111", { totalUnits: 4, reservedUnits: 0 }],
+  ["eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee:22222222-2222-4222-8222-222222222222", { totalUnits: 6, reservedUnits: 0 }],
+  ["eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee:33333333-3333-4333-8333-333333333333", { totalUnits: 2, reservedUnits: 0 }],
+  ["ffffffff-ffff-4fff-8fff-ffffffffffff:11111111-1111-4111-8111-111111111111", { totalUnits: 2, reservedUnits: 0 }],
+  ["ffffffff-ffff-4fff-8fff-ffffffffffff:22222222-2222-4222-8222-222222222222", { totalUnits: 3, reservedUnits: 0 }],
+  ["ffffffff-ffff-4fff-8fff-ffffffffffff:33333333-3333-4333-8333-333333333333", { totalUnits: 4, reservedUnits: 0 }],
 ]);
 
 const reservations = new Map<string, Reservation>();

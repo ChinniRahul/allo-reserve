@@ -20,6 +20,9 @@ const productImages: Record<string, string> = {
   "ALLO-TEE-001": "/products/recovery-tee.svg",
   "ALLO-BTL-002": "/products/steel-bottle.svg",
   "ALLO-KIT-003": "/products/care-kit.svg",
+  "ALLO-JRN-004": "/products/wellness-journal.svg",
+  "ALLO-MSK-005": "/products/sleep-mask.svg",
+  "ALLO-ORG-006": "/products/travel-organizer.svg",
 };
 
 export default function ProductsClient() {

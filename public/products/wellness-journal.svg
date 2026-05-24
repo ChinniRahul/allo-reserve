@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Wellness Check-in Journal</title>
+  <desc id="desc">A green wellness journal with habit check marks.</desc>
+  <rect width="640" height="420" fill="#eef6ef"/>
+  <rect x="42" y="38" width="556" height="344" rx="28" fill="#fff"/>
+  <rect x="206" y="78" width="248" height="274" rx="18" fill="#157f55"/>
+  <rect x="232" y="108" width="196" height="214" rx="12" fill="#f8fff9"/>
+  <path d="M258 154h116M258 202h116M258 250h116" stroke="#9bb8a8" stroke-width="10" stroke-linecap="round"/>
+  <path d="M395 148l13 13 24-30M395 196l13 13 24-30M395 244l13 13 24-30" fill="none" stroke="#157f55" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="186" y="104" width="28" height="222" rx="12" fill="#0e5d3e"/>
+  <circle cx="164" cy="96" r="24" fill="#ffcf66"/>
+  <path d="M154 96h20M164 86v20" stroke="#17211d" stroke-width="7" stroke-linecap="round"/>
+</svg>
