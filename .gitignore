@@ -1,0 +1,12 @@
+.git
+.next
+next-build
+next-build-verify*
+git-data*
+node_modules
+.env
+.env*.local
+dist
+coverage
+npm-debug.log*
+*.tsbuildinfo
