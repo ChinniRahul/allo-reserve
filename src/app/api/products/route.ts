@@ -1,12 +1,17 @@
 import { NextResponse } from "next/server";
-import { pool } from "@/lib/db";
+import { hasDatabase, pool } from "@/lib/db";
 import { errorBody } from "@/lib/errors";
+import { memoryStore } from "@/lib/memory-store";
 import { cleanupExpiredReservations } from "@/lib/reservations";
 
 export const runtime = "nodejs";
 
 export async function GET() {
   try {
+    if (!hasDatabase) {
+      return NextResponse.json({ products: memoryStore.listProducts() });
+    }
+
     await cleanupExpiredReservations();
     const result = await pool.query(
       `select p.id,

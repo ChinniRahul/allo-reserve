@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { pool, transaction } from "@/lib/db";
+import { hasDatabase, pool, transaction } from "@/lib/db";
 import { ApiError, errorBody } from "@/lib/errors";
 import {
   findIdempotentResponse,
@@ -8,6 +8,7 @@ import {
 } from "@/lib/idempotency";
 import { createReservationSchema } from "@/lib/validation";
 import { createReservation } from "@/lib/reservations";
+import { memoryStore } from "@/lib/memory-store";
 
 export const runtime = "nodejs";
 
@@ -20,6 +21,13 @@ export async function POST(request: Request) {
     const parsed = createReservationSchema.safeParse(body);
     if (!parsed.success) {
       throw new ApiError(400, "invalid_request", parsed.error.issues[0]?.message ?? "Invalid request.");
+    }
+
+    if (!hasDatabase) {
+      return NextResponse.json(
+        { reservation: memoryStore.createReservation(parsed.data) },
+        { status: 201 },
+      );
     }
 
     idempotencyKey = request.headers.get("Idempotency-Key");

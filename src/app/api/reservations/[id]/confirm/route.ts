@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { pool, transaction } from "@/lib/db";
+import { hasDatabase, pool, transaction } from "@/lib/db";
 import { ApiError, errorBody } from "@/lib/errors";
 import {
   findIdempotentResponse,
@@ -7,6 +7,7 @@ import {
   storeIdempotentResponse,
 } from "@/lib/idempotency";
 import { confirmReservation } from "@/lib/reservations";
+import { memoryStore } from "@/lib/memory-store";
 
 export const runtime = "nodejs";
 
@@ -19,6 +20,10 @@ export async function POST(
   const idempotencyKey = request.headers.get("Idempotency-Key");
 
   try {
+    if (!hasDatabase) {
+      return NextResponse.json({ reservation: memoryStore.confirmReservation(id) });
+    }
+
     const hash = requestHash({ id });
     const stored = await transaction((client) =>
       findIdempotentResponse(client, idempotencyKey, "POST", path, hash),

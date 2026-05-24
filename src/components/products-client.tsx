@@ -16,6 +16,12 @@ type ReserveState = {
   quantity: number;
 };
 
+const productImages: Record<string, string> = {
+  "ALLO-TEE-001": "/products/recovery-tee.svg",
+  "ALLO-BTL-002": "/products/steel-bottle.svg",
+  "ALLO-KIT-003": "/products/care-kit.svg",
+};
+
 export default function ProductsClient() {
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
@@ -129,6 +135,13 @@ export default function ProductsClient() {
         <section className="productGrid">
           {products.map((product) => (
             <article className="productCard" key={product.id}>
+              <div className="productImageWrap">
+                <img
+                  src={productImages[product.sku] ?? "/products/care-kit.svg"}
+                  alt={product.name}
+                  className="productImage"
+                />
+              </div>
               <div className="productHeader">
                 <div className="productIcon">
                   <ShoppingBag size={22} />

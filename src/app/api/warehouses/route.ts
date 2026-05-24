@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
-import { pool } from "@/lib/db";
+import { hasDatabase, pool } from "@/lib/db";
 import { errorBody } from "@/lib/errors";
+import { memoryStore } from "@/lib/memory-store";
 
 export const runtime = "nodejs";
 
 export async function GET() {
   try {
+    if (!hasDatabase) {
+      return NextResponse.json({ warehouses: memoryStore.listWarehouses() });
+    }
+
     const result = await pool.query(
       `select id, code, name, city
        from warehouses

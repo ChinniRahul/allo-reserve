@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Concurrency-safe inventory reservations for Allo Health take-home exercise.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
     "db:migrate": "node scripts/migrate.mjs",

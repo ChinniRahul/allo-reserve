@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Hydration Steel Bottle</title>
+  <desc id="desc">A stainless steel bottle product mockup.</desc>
+  <rect width="640" height="420" fill="#eef5fb"/>
+  <rect x="42" y="38" width="556" height="344" rx="28" fill="#ffffff"/>
+  <ellipse cx="320" cy="338" rx="108" ry="20" fill="#dbe5df"/>
+  <path d="M274 120h92c20 18 31 46 31 84v106c0 28-23 51-51 51h-52c-28 0-51-23-51-51V204c0-38 11-66 31-84z" fill="#6fa3b8"/>
+  <path d="M285 82h70v44h-70z" fill="#345b6a"/>
+  <rect x="296" y="54" width="48" height="36" rx="10" fill="#17211d"/>
+  <path d="M274 156h92c12 14 18 33 18 58v84c0 19-16 35-35 35h-58c-19 0-35-16-35-35v-84c0-25 6-44 18-58z" fill="#d8edf4" opacity=".55"/>
+  <path d="M331 152c30 36 40 83 29 141" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity=".55"/>
+  <path d="M191 105l-21 28M459 105l21 28M173 296l-31 15M467 296l31 15" stroke="#ffcf66" stroke-width="12" stroke-linecap="round"/>
+</svg>

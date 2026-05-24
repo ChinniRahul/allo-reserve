@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Care Essentials Kit</title>
+  <desc id="desc">A compact care kit pouch product mockup.</desc>
+  <rect width="640" height="420" fill="#f7f1ed"/>
+  <rect x="42" y="38" width="556" height="344" rx="28" fill="#ffffff"/>
+  <rect x="158" y="140" width="324" height="188" rx="26" fill="#e7a05f"/>
+  <path d="M206 140c13-39 51-64 114-64s101 25 114 64" fill="none" stroke="#17211d" stroke-width="18" stroke-linecap="round"/>
+  <rect x="158" y="140" width="324" height="54" rx="24" fill="#f2bf7f"/>
+  <path d="M158 194h324" stroke="#9c5d2b" stroke-width="10" opacity=".35"/>
+  <circle cx="320" cy="236" r="42" fill="#fff8ed"/>
+  <path d="M320 211v50M295 236h50" stroke="#157f55" stroke-width="14" stroke-linecap="round"/>
+  <path d="M205 292h230" stroke="#9c5d2b" stroke-width="14" stroke-linecap="round" opacity=".35"/>
+  <circle cx="500" cy="102" r="28" fill="#157f55"/>
+  <path d="M490 102h20M500 92v20" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+</svg>

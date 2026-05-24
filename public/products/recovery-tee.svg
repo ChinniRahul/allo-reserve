@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title desc">
+  <title id="title">Everyday Recovery Tee</title>
+  <desc id="desc">A folded green cotton t-shirt product mockup.</desc>
+  <rect width="640" height="420" fill="#edf7f0"/>
+  <rect x="42" y="38" width="556" height="344" rx="28" fill="#ffffff"/>
+  <path d="M204 120l62-46h108l62 46 78 22-34 92-56-14v116H216V220l-56 14-34-92 78-22z" fill="#17865b"/>
+  <path d="M266 74c8 34 32 51 54 51s46-17 54-51" fill="none" stroke="#d9f1e4" stroke-width="18" stroke-linecap="round"/>
+  <path d="M216 220h208v116H216z" fill="#1f9a69"/>
+  <path d="M246 236h148M246 270h148M246 304h148" stroke="#0f6d49" stroke-width="10" stroke-linecap="round" opacity=".25"/>
+  <circle cx="495" cy="88" r="31" fill="#ffcf66"/>
+  <path d="M482 88h26M495 75v26" stroke="#17211d" stroke-width="8" stroke-linecap="round"/>
+</svg>

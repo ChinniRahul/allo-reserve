@@ -165,13 +165,30 @@ h2 {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 20px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.productImageWrap {
+  aspect-ratio: 16 / 10.5;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  width: 100%;
+}
+
+.productImage {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
 }
 
 .productHeader {
   align-items: center;
   display: flex;
   gap: 12px;
+  padding: 18px 20px 0;
 }
 
 .productHeader p,
@@ -193,20 +210,21 @@ h2 {
 }
 
 .description {
-  margin: 14px 0;
+  margin: 14px 20px;
   min-height: 42px;
 }
 
 .price {
   font-size: 22px;
   font-weight: 800;
-  margin-bottom: 14px;
+  margin: 0 20px 14px;
 }
 
 .stockList {
   display: grid;
   gap: 10px;
   margin-top: auto;
+  padding: 0 20px 20px;
 }
 
 .stockRow {

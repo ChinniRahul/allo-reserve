@@ -8,6 +8,8 @@ declare global {
 
 const connectionString = process.env.DATABASE_URL;
 
+export const hasDatabase = Boolean(connectionString);
+
 export const pool =
   globalThis.alloPool ??
   new Pool({
