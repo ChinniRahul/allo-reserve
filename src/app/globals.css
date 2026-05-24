@@ -10,6 +10,26 @@
   --red: #b83f39;
   --amber: #a66a00;
   --blue: #1f6feb;
+  --page-start: #f7faf8;
+  --page-end: #edf4ef;
+  --image-border: #dbe5df;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #eef8f1;
+  --muted: #a8b8b1;
+  --line: #31433b;
+  --panel: #14211c;
+  --soft: #1c2d25;
+  --green: #4fd190;
+  --green-dark: #7ce3ad;
+  --red: #ff918c;
+  --amber: #ffd27a;
+  --blue: #7ca7ff;
+  --page-start: #0b1411;
+  --page-end: #13221c;
+  --image-border: #31433b;
 }
 
 * {
@@ -18,7 +38,7 @@
 
 body {
   margin: 0;
-  background: linear-gradient(180deg, #f7faf8 0%, #edf4ef 100%);
+  background: linear-gradient(180deg, var(--page-start) 0%, var(--page-end) 100%);
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -103,6 +123,18 @@ h2 {
   min-width: 42px;
 }
 
+.topActions,
+.checkoutTopbar {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.checkoutTopbar {
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
 .statsRow {
   display: grid;
   gap: 12px;
@@ -138,12 +170,12 @@ h2 {
 }
 
 .notice.error {
-  background: #fff1ef;
+  background: color-mix(in srgb, var(--red) 14%, var(--panel));
   color: var(--red);
 }
 
 .notice.success {
-  background: #edf8f1;
+  background: color-mix(in srgb, var(--green) 14%, var(--panel));
   color: var(--green-dark);
 }
 
@@ -172,7 +204,7 @@ h2 {
 .productImageWrap {
   aspect-ratio: 16 / 10.5;
   background: var(--soft);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--image-border);
   overflow: hidden;
   width: 100%;
 }
@@ -200,7 +232,7 @@ h2 {
 
 .productIcon {
   align-items: center;
-  background: #e8f3ec;
+  background: color-mix(in srgb, var(--green) 16%, var(--panel));
   border-radius: 8px;
   color: var(--green);
   display: grid;
@@ -285,7 +317,7 @@ h2 {
 }
 
 .secondary {
-  background: #f7f0ee;
+  background: color-mix(in srgb, var(--red) 12%, var(--panel));
   color: var(--red);
 }
 
@@ -329,17 +361,17 @@ h2 {
 }
 
 .statusBadge.pending {
-  background: #fff4dc;
+  background: color-mix(in srgb, var(--amber) 18%, var(--panel));
   color: var(--amber);
 }
 
 .statusBadge.confirmed {
-  background: #e8f7ee;
+  background: color-mix(in srgb, var(--green) 16%, var(--panel));
   color: var(--green-dark);
 }
 
 .statusBadge.released {
-  background: #f4eeee;
+  background: color-mix(in srgb, var(--red) 13%, var(--panel));
   color: var(--red);
 }
 
@@ -406,6 +438,10 @@ h2 {
   .topbar,
   .actions {
     flex-direction: column;
+  }
+
+  .topActions {
+    align-self: flex-end;
   }
 
   .stockRow {

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Loader2, PackageCheck, RefreshCw, ShoppingBag } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { apiFetch, formatCurrency } from "./api";
+import ThemeToggle from "./theme-toggle";
 
 type ProductsResponse = {
   products: Product[];
@@ -102,9 +103,12 @@ export default function ProductsClient() {
             Reserve stock at warehouse level, confirm after payment, or release it when checkout is cancelled.
           </p>
         </div>
-        <button className="iconButton" onClick={() => void loadProducts(true)} aria-label="Refresh stock">
-          {refreshing ? <Loader2 className="spin" size={18} /> : <RefreshCw size={18} />}
-        </button>
+        <div className="topActions">
+          <ThemeToggle />
+          <button className="iconButton" onClick={() => void loadProducts(true)} aria-label="Refresh stock">
+            {refreshing ? <Loader2 className="spin" size={18} /> : <RefreshCw size={18} />}
+          </button>
+        </div>
       </header>
 
       <section className="statsRow">

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowLeft, CheckCircle2, Loader2, TimerReset, XCircle } from "lucide-react";
 import type { Reservation } from "@/lib/types";
 import { apiFetch } from "./api";
+import ThemeToggle from "./theme-toggle";
 
 type ReservationResponse = {
   reservation: Reservation;
@@ -94,10 +95,13 @@ export default function ReservationClient({ reservationId }: { reservationId: st
 
   return (
     <main className="checkoutShell">
-      <Link className="backLink" href="/">
-        <ArrowLeft size={16} />
-        Inventory
-      </Link>
+      <div className="checkoutTopbar">
+        <Link className="backLink" href="/">
+          <ArrowLeft size={16} />
+          Inventory
+        </Link>
+        <ThemeToggle />
+      </div>
 
       {message ? (
         <div className={`notice ${message.type}`}>
