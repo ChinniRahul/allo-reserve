@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, Loader2, PackageCheck, RefreshCw, ShoppingBag } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { apiFetch, formatCurrency } from "./api";
+import CartButton from "./cart-button";
+import { useCart } from "./cart-provider";
 import LogoutButton from "./logout-button";
 import ThemeToggle from "./theme-toggle";
 
@@ -29,6 +31,7 @@ const productImages: Record<string, string> = {
 
 export default function ProductsClient() {
   const router = useRouter();
+  const { addItem } = useCart();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -105,6 +108,7 @@ export default function ProductsClient() {
           </p>
         </div>
         <div className="topActions">
+          <CartButton />
           <LogoutButton />
           <ThemeToggle />
           <button className="iconButton" onClick={() => void loadProducts(true)} aria-label="Refresh stock">
@@ -204,6 +208,25 @@ export default function ProductsClient() {
                         }
                       >
                         {reserving === key ? <Loader2 className="spin" size={16} /> : "Reserve"}
+                      </button>
+                      <button
+                        className="secondary addCartButton"
+                        disabled={stock.availableUnits <= 0}
+                        onClick={() => {
+                          addItem({
+                            productId: product.id,
+                            productName: product.name,
+                            productSku: product.sku,
+                            warehouseId: stock.id,
+                            warehouseCode: stock.code,
+                            warehouseName: stock.name,
+                            quantity,
+                            priceCents: product.priceCents,
+                          });
+                          setMessage({ type: "success", text: "Added to cart." });
+                        }}
+                      >
+                        Cart
                       </button>
                     </div>
                   );
