@@ -17,6 +17,7 @@
   "type": "module",
   "dependencies": {
     "clsx": "^2.1.1",
+    "firebase": "^12.13.0",
     "lucide-react": "^1.16.0",
     "nanoid": "^5.1.11",
     "next": "^16.2.6",

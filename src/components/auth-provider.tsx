@@ -2,6 +2,8 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
+import { firebaseAuth, hasFirebaseConfig } from "@/lib/firebase";
 
 type User = {
   email: string;
@@ -11,7 +13,7 @@ type User = {
 type AuthContextValue = {
   user: User | null;
   login: (email: string, password: string) => boolean;
-  loginWithGoogle: () => void;
+  loginWithGoogle: () => Promise<{ ok: true } | { ok: false; message: string }>;
   logout: () => void;
 };
 
@@ -58,14 +60,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         router.replace("/");
         return true;
       },
-      loginWithGoogle() {
-        const nextUser = { email: "google.user@allo.reserve", name: "Google User" };
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
-        setUser(nextUser);
-        router.replace("/");
+      async loginWithGoogle() {
+        if (!hasFirebaseConfig()) {
+          return {
+            ok: false,
+            message: "Firebase config is missing. Add NEXT_PUBLIC_FIREBASE_* values and enable Google Auth.",
+          };
+        }
+
+        try {
+          const provider = new GoogleAuthProvider();
+          provider.addScope("profile");
+          provider.addScope("email");
+          const result = await signInWithPopup(firebaseAuth(), provider);
+          const nextUser = {
+            email: result.user.email ?? "google.user@allo.reserve",
+            name: result.user.displayName ?? "Google User",
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
+          setUser(nextUser);
+          router.replace("/");
+          return { ok: true };
+        } catch (error) {
+          return {
+            ok: false,
+            message: error instanceof Error ? error.message : "Google sign-in failed.",
+          };
+        }
       },
       logout() {
         window.localStorage.removeItem(STORAGE_KEY);
+        if (hasFirebaseConfig()) {
+          void signOut(firebaseAuth()).catch(() => undefined);
+        }
         setUser(null);
         router.replace("/login");
       },

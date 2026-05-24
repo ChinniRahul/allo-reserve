@@ -19,6 +19,14 @@ export default function LoginClient() {
     }
   }
 
+  async function continueWithGoogle() {
+    setError("");
+    const result = await loginWithGoogle();
+    if (!result.ok) {
+      setError(result.message);
+    }
+  }
+
   return (
     <main className="loginShell">
       <div className="loginTop">
@@ -72,11 +80,13 @@ export default function LoginClient() {
           <div className="loginDivider">
             <span>or</span>
           </div>
-          <button className="googleButton" type="button" onClick={loginWithGoogle}>
+          <button className="googleButton" type="button" onClick={() => void continueWithGoogle()}>
             <span className="googleMark" aria-hidden="true">G</span>
             Continue with Google
           </button>
-          <p className="loginNote">Demo authentication is stored in this browser for local review.</p>
+          <p className="loginNote">
+            Google sign-in uses Firebase Auth when configured. Email/password remains available for local review.
+          </p>
         </form>
       </section>
     </main>

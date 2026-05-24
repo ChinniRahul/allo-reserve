@@ -30,6 +30,12 @@ cp .env.example .env
 ```bash
 DATABASE_URL="postgres://USER:PASSWORD@HOST:5432/allo_reserve?sslmode=require"
 RESERVATION_TTL_SECONDS="600"
+NEXT_PUBLIC_FIREBASE_API_KEY=""
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=""
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=""
+NEXT_PUBLIC_FIREBASE_APP_ID=""
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=""
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=""
 ```
 
 3. Install dependencies:
@@ -52,6 +58,27 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+## Authentication
+
+The login page supports demo email/password login and Firebase Google authentication.
+
+Demo credentials:
+
+```text
+Email: admin@allo.reserve
+Password: allo1234
+```
+
+To enable Google sign-in:
+
+1. Create or open a Firebase project.
+2. Add a Web app in Firebase project settings.
+3. Enable Authentication > Sign-in method > Google.
+4. Add your local and deployed domains to Firebase Authentication authorized domains.
+5. Copy the Web app config into the `NEXT_PUBLIC_FIREBASE_*` variables.
+
+The Google button uses Firebase Web Auth with `GoogleAuthProvider` and `signInWithPopup`, following the Firebase modular SDK docs.
 
 ## Concurrency approach
 
