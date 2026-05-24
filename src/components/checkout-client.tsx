@@ -9,6 +9,7 @@ import CartButton from "./cart-button";
 import { useCart } from "./cart-provider";
 import LogoutButton from "./logout-button";
 import ThemeToggle from "./theme-toggle";
+import { saveOrder } from "@/lib/orders";
 
 type ReservationResponse = {
   reservation: {
@@ -84,12 +85,29 @@ export default function CheckoutClient() {
         });
       }
 
+      const orderId = `ORD-${Date.now().toString(36).toUpperCase()}`;
+      saveOrder({
+        id: orderId,
+        createdAt: new Date().toISOString(),
+        items,
+        reservations,
+        subtotalCents,
+        payment: {
+          method: paymentMethod,
+          label:
+            paymentMethod === "upi"
+              ? `UPI - ${upiApp.toUpperCase()}`
+              : paymentMethod === "card"
+                ? `${cardType === "debit" ? "Debit" : "Credit"} card`
+                : "Wallet",
+        },
+      });
       clearCart();
       setMessage({
         type: "success",
         text: `Payment via ${paymentMethod.toUpperCase()} completed. ${reservations.length} reservation${reservations.length === 1 ? "" : "s"} confirmed.`,
       });
-      router.refresh();
+      router.push(`/orders/${orderId}`);
     } catch (error) {
       setMessage({
         type: "error",
