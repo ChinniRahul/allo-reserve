@@ -11,6 +11,7 @@ type User = {
 type AuthContextValue = {
   user: User | null;
   login: (email: string, password: string) => boolean;
+  loginWithGoogle: () => void;
   logout: () => void;
 };
 
@@ -56,6 +57,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(nextUser);
         router.replace("/");
         return true;
+      },
+      loginWithGoogle() {
+        const nextUser = { email: "google.user@allo.reserve", name: "Google User" };
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
+        setUser(nextUser);
+        router.replace("/");
       },
       logout() {
         window.localStorage.removeItem(STORAGE_KEY);

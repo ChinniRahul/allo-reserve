@@ -1,12 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { LockKeyhole, LogIn, Mail, Moon, Sun } from "lucide-react";
+import { LockKeyhole, LogIn, Mail } from "lucide-react";
 import { demoCredentials, useAuth } from "./auth-provider";
 import ThemeToggle from "./theme-toggle";
 
 export default function LoginClient() {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const [email, setEmail] = useState(demoCredentials.email);
   const [password, setPassword] = useState(demoCredentials.password);
   const [error, setError] = useState("");
@@ -68,6 +68,13 @@ export default function LoginClient() {
           <button className="primary loginButton" type="submit">
             <LogIn size={17} />
             Login
+          </button>
+          <div className="loginDivider">
+            <span>or</span>
+          </div>
+          <button className="googleButton" type="button" onClick={loginWithGoogle}>
+            <span className="googleMark" aria-hidden="true">G</span>
+            Continue with Google
           </button>
           <p className="loginNote">Demo authentication is stored in this browser for local review.</p>
         </form>
