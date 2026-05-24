@@ -20,6 +20,8 @@ type ReservationResponse = {
 };
 
 type PaymentMethod = "upi" | "card" | "wallet";
+type UpiApp = "gpay" | "phonepe" | "paytm" | "bhim";
+type CardType = "debit" | "credit";
 
 const paymentOptions: Array<{
   id: PaymentMethod;
@@ -35,6 +37,14 @@ export default function CheckoutClient() {
   const router = useRouter();
   const { items, subtotalCents, clearCart } = useCart();
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("upi");
+  const [upiApp, setUpiApp] = useState<UpiApp>("gpay");
+  const [cardType, setCardType] = useState<CardType>("debit");
+  const [cardDetails, setCardDetails] = useState({
+    name: "",
+    number: "",
+    expiry: "",
+    cvv: "",
+  });
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ type: "error" | "success"; text: string } | null>(null);
 
@@ -45,6 +55,12 @@ export default function CheckoutClient() {
     try {
       if (items.length === 0) {
         throw new Error("Your cart is empty.");
+      }
+
+      if (paymentMethod === "card") {
+        if (!cardDetails.name || !cardDetails.number || !cardDetails.expiry || !cardDetails.cvv) {
+          throw new Error("Enter complete card details before paying.");
+        }
       }
 
       const reservations: ReservationResponse["reservation"][] = [];
@@ -126,6 +142,106 @@ export default function CheckoutClient() {
             </button>
           ))}
         </div>
+
+        {paymentMethod === "upi" ? (
+          <div className="paymentDetails">
+            <h2>Choose UPI app</h2>
+            <div className="upiGrid">
+              {[
+                ["gpay", "Google Pay"],
+                ["phonepe", "PhonePe"],
+                ["paytm", "Paytm"],
+                ["bhim", "BHIM"],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  className={upiApp === id ? "upiApp selected" : "upiApp"}
+                  onClick={() => setUpiApp(id as UpiApp)}
+                >
+                  <span>{label.slice(0, 1)}</span>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <label className="fieldLabel">
+              UPI ID
+              <input placeholder="name@upi" />
+            </label>
+          </div>
+        ) : null}
+
+        {paymentMethod === "card" ? (
+          <div className="paymentDetails">
+            <h2>Card payment</h2>
+            <div className="segmented">
+              <button
+                className={cardType === "debit" ? "selected" : ""}
+                onClick={() => setCardType("debit")}
+              >
+                Debit card
+              </button>
+              <button
+                className={cardType === "credit" ? "selected" : ""}
+                onClick={() => setCardType("credit")}
+              >
+                Credit card
+              </button>
+            </div>
+            <div className="cardFields">
+              <label className="fieldLabel">
+                Name on card
+                <input
+                  value={cardDetails.name}
+                  onChange={(event) =>
+                    setCardDetails((current) => ({ ...current, name: event.target.value }))
+                  }
+                  placeholder="Card holder name"
+                />
+              </label>
+              <label className="fieldLabel">
+                Card number
+                <input
+                  inputMode="numeric"
+                  value={cardDetails.number}
+                  onChange={(event) =>
+                    setCardDetails((current) => ({ ...current, number: event.target.value }))
+                  }
+                  placeholder="1234 5678 9012 3456"
+                />
+              </label>
+              <label className="fieldLabel">
+                Expiry
+                <input
+                  value={cardDetails.expiry}
+                  onChange={(event) =>
+                    setCardDetails((current) => ({ ...current, expiry: event.target.value }))
+                  }
+                  placeholder="MM/YY"
+                />
+              </label>
+              <label className="fieldLabel">
+                CVV
+                <input
+                  inputMode="numeric"
+                  value={cardDetails.cvv}
+                  onChange={(event) =>
+                    setCardDetails((current) => ({ ...current, cvv: event.target.value }))
+                  }
+                  placeholder="123"
+                  type="password"
+                />
+              </label>
+            </div>
+            <p className="loginNote">Using {cardType} card for this simulated payment.</p>
+          </div>
+        ) : null}
+
+        {paymentMethod === "wallet" ? (
+          <div className="paymentDetails">
+            <h2>Wallet</h2>
+            <p className="loginNote">Wallet payment will simulate a successful redirect confirmation.</p>
+          </div>
+        ) : null}
 
         <button className="primary checkoutButton" disabled={busy || items.length === 0} onClick={() => void payNow()}>
           {busy ? <Loader2 className="spin" size={17} /> : "Pay and confirm order"}
