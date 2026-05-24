@@ -40,10 +40,6 @@ export default function LoginClient() {
           </div>
           <h1>Inventory control starts here</h1>
           <p>Sign in to manage checkout reservations, warehouse availability, and payment confirmation flows.</p>
-          <div className="credentialHint">
-            <span>{demoCredentials.email}</span>
-            <span>{demoCredentials.password}</span>
-          </div>
         </div>
 
         <form className="loginForm" onSubmit={submit}>

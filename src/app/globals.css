@@ -129,20 +129,6 @@ input:disabled {
   width: 56px;
 }
 
-.credentialHint {
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 8px;
-  margin-top: 26px;
-  padding-top: 18px;
-}
-
-.credentialHint span {
-  color: var(--muted);
-  font-family: Consolas, Monaco, monospace;
-  overflow-wrap: anywhere;
-}
-
 .loginForm {
   display: flex;
   flex-direction: column;
