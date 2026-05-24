@@ -95,7 +95,7 @@ The production setup uses both lazy cleanup and a cron endpoint:
 
 - Lazy cleanup runs on product reads, reservation reads, and reservation creation. This keeps the user-facing stock view fresh even if a scheduled job is delayed.
 - `GET /api/cron/release-expired` releases all expired pending reservations in grouped transactions.
-- `vercel.json` schedules that endpoint every five minutes on Vercel.
+- `vercel.json` schedules that endpoint once daily on Vercel Hobby. Lazy cleanup keeps user-facing stock accurate between cron runs.
 
 If `CRON_SECRET` is set, the cron endpoint requires `Authorization: Bearer <CRON_SECRET>`.
 
