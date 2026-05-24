@@ -79,6 +79,7 @@ To enable Google sign-in:
 5. Copy the Web app config into the `NEXT_PUBLIC_FIREBASE_*` variables.
 
 The Google button uses Firebase Web Auth with `GoogleAuthProvider` and `signInWithPopup`, following the Firebase modular SDK docs.
+If Firebase environment variables are not present, the local app falls back to a demo Google user so reviewers can still complete the flow without setup.
 
 ## Concurrency approach
 

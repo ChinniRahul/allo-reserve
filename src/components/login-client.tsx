@@ -85,7 +85,7 @@ export default function LoginClient() {
             Continue with Google
           </button>
           <p className="loginNote">
-            Google sign-in uses Firebase Auth when configured. Email/password remains available for local review.
+            Google sign-in uses Firebase Auth when configured and demo Google sign-in locally.
           </p>
         </form>
       </section>
